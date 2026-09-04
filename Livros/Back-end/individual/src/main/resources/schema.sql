@@ -10,6 +10,18 @@ CREATE TABLE livro (
     autor VARCHAR(100) NOT NULL,
     nota DECIMAL(3,1),
     fk_genero INT NOT NULL,
+    data_leitura VARCHAR(20),
+    formato VARCHAR(20),
+    reler BOOLEAN,
     CONSTRAINT fk_livro_genero
         FOREIGN KEY (fk_genero) REFERENCES genero(id_genero)
 );
+
+
+INSERT INTO genero (id_genero, nome) VALUES (1, 'Ficção');
+INSERT INTO genero (id_genero, nome) VALUES (2, 'Terror');
+INSERT INTO genero (id_genero, nome) VALUES (3, 'Romance');
+
+INSERT INTO livro (titulo, autor, nota, fk_genero, data_leitura, formato, reler)
+VALUES ('O Hobbit', 'J.R.R. Tolkien',
+        9.5, 1, '2026-06-01', 'Fisico', TRUE);

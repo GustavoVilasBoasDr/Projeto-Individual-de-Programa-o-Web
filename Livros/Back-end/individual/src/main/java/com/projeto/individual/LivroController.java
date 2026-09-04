@@ -41,11 +41,14 @@ public class LivroController {
 
     @PostMapping
     public ResponseEntity<Livro> criarLivro(@RequestBody Livro livro) {
-        if (livro.getTitulo() == null || livro.getTitulo().isBlank()) {
+        if (livro.getTitulo() == null || livro.getTitulo().isBlank() ||
+                livro.getAutor() == null || livro.getAutor().isBlank() ||
+                livro.getDataLeitura() == null || livro.getDataLeitura().isBlank() ||
+                livro.getNota() == null || livro.getNota() < 0 || livro.getNota() > 10) {
             return ResponseEntity.status(400).build();
         }
 
-        String sql = "INSERT INTO livro (titulo, autor, nota, fk_genero) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO livro (titulo, autor, nota, fk_genero, data_leitura, formato, reler) VALUES (?, ?, ?, ?, ?, ?, ?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         jdbcTemplate.update(con -> {
@@ -54,8 +57,10 @@ public class LivroController {
             ps.setString(2, livro.getAutor());
             ps.setDouble(3, livro.getNota());
             ps.setInt(4, livro.getFk_genero());
+            ps.setString(5, livro.getDataLeitura());
+            ps.setString(6, livro.getFormato());
+            ps.setBoolean(7, livro.getReler());
             return ps;
-
         }, keyHolder);
 
         Integer idGerado = keyHolder.getKeyAs(Integer.class);

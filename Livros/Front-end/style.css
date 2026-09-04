@@ -1,38 +1,41 @@
-body {
+*{
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+body {
     font-family: Arial, sans-serif;
     background-color: #ffe9e9;
 }
 
 header {
     display: flex;
-    background-color: #362e2e;
+    background-color: #855c5c;
     color: white;
     padding: 30px;
-    border-bottom: 2px solid #362e2e;
+    border-bottom: 2px solid #851313;
     max-width: 100%;
     height: 20px;
     justify-content: center;
     align-items: center;
-    
 }
 
 .blocos{
     display: flex;
     flex-direction: row;
-    justify-content: space-around;
-    gap: 40px;
+    justify-content: center;
+    gap: 90px;
     padding: 20px;
     align-items: center;
 }
 
 .formulario{
     display: flex;
-    background-color: brown;
+    background-color: #855c5c;
     color: aliceblue;
     flex-direction: column;
-    border-radius: 4px;
+    border-radius: 5px;
     padding: 20px;
     gap: 15px;
     height: 400px;
@@ -42,8 +45,63 @@ header {
 
 .linha{
     display: flex;
+    gap: 10px;
 }
 
 .caixinha{
     border-radius: 5px;
+}
+
+.caixinhaNota{
+    border-radius: 5px;
+    width: 80px;
+}
+
+.cards{
+    display: flex;
+    background-color: #855c5c;
+    color: aliceblue;
+    border-radius: 5;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 10;
+    width: 450px;
+    height: 420px;
+    overflow-y: auto;
+    
+
+}
+
+.cards h2 {
+    text-align: center; 
+    border-bottom: 1px solid aliceblue; 
+    padding-bottom: 10px; 
+    margin-top: 0;
+}
+
+.card-item{
+    background-color: #ffe9e9;
+    border-radius: 6;
+    padding: 10px;
+    border-radius: 5px;
+    color: black;
+    margin-bottom: 4px;
+}
+
+.card-item h3 {
+    font-size: 1.1rem;
+    color: #855c5c;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+}
+
+.botaoC{
+    background-color: rgb(0, 255, 26);
+    border-radius: 20px;
+    width: 100px;
+    padding: 5px;
+    border: 1px solid black;
+    margin-top: 10px;
 }

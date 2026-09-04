@@ -20,10 +20,20 @@
             <label for="nomeAutor">Nome Autor</label>
             <input class="caixinha" id="nomeAutor" type="text">
 
+            <label for="nomeAutor">Data de Leitura</label>
+            <input class="caixinha" id="dataLeitura" type="date">
+
+            <div class="linha">
+                <label>Formato:</label>
+                <label><input type="radio" name="formato" id="radioFisico" value="Fisico" checked> Físico</label>
+                <label><input type="radio" name="formato" id="radioEbook" value="Ebook"> E-book</label>
+            </div>
+
             <div class="linha">
                 <div>
                     <label for="nota">Nota</label>
-                    <input class="caixinha" id="nota" type="number" placeholder="Ex: 9.0">
+                    <input class="caixinhaNota" id="nota" 
+                    type="number" min="0" max="10" placeholder="Ex: 9.0">
                 </div>
                 <div>
                     <label for="fk_genero">Gênero</label>
@@ -31,10 +41,14 @@
                         <option value="">Selecione</option>
                     </select>
                 </div>
-
+            </div>
+            <div>
+                <input type="checkbox" id="reler">
+                <label for="reler">Favoritar</label>
             </div>
 
-            <button onclick="cadastrarLivro()">Salvar</button>
+            <button class="botaoC" onclick="cadastrarLivro()">Salvar</button>
+                
 
         </div>
 
@@ -96,12 +110,21 @@
                         generoNome = 'Não informado';
                     }
 
+                    let relerTexto = 'Não';
+
+                    if (livro.reler == true) {
+                        relerTexto = 'Sim';
+                    }
+
                     caixaCards.innerHTML += `
                         <div class="card-item">
                             <h3>${livro.titulo}</h3>
                             <p><strong>Autor:</strong> ${livro.autor}</p>
                             <p><strong>Nota:</strong> ${livro.nota}</p>
                             <p><strong>Gênero:</strong> ${generoNome}</p>
+                            <p><strong>Data:</strong> ${livro.dataLeitura}</p>
+                            <p><strong>Formato:</strong> ${livro.formato}</p>
+                            <p><strong>Favorito:</strong> ${relerTexto}</p>
                         </div>`;
 
                 }
@@ -117,9 +140,11 @@
         const autor = document.getElementById('nomeAutor').value;
         const nota = parseFloat(document.getElementById('nota').value);
         const genero = document.getElementById('fk_genero').value;
+        const dataLeitura = document.getElementById('dataLeitura').value;
 
-        if (titulo == '' || autor == '' || isNaN(nota) || genero == '') {
-            alert('preencha todos os campos');
+        if (titulo == '' || autor == '' || isNaN(nota) 
+        || genero == '' || dataLeitura == '') {
+            alert('Preencha todos os campos obrigatórios');
             return false;
         } else if (nota < 0 || nota > 10) {
             alert('nota deve ser entre 0 e 10');
@@ -135,6 +160,14 @@
             return;
         }
 
+        let formatoValor = 'Fisico'
+
+        if (document.getElementById('radioEbook').checked == true) {
+            formatoValor = 'Ebook'
+        }
+
+        const relerMarcado = document.getElementById('reler').checked;
+
         fetch(JAVA_URL, {
 
             method: 'POST',
@@ -143,7 +176,10 @@
                 titulo: document.getElementById('nomeLivro').value,
                 autor: document.getElementById('nomeAutor').value,
                 nota: document.getElementById('nota').value,
-                fk_genero: document.getElementById('fk_genero').value
+                fk_genero: document.getElementById('fk_genero').value,
+                dataLeitura: document.getElementById('dataLeitura').value,
+                formato: formatoValor,                      
+                reler: relerMarcado
             })
         })
 

@@ -6,16 +6,23 @@ public class Livro {
     private String autor;
     private Double nota;
     private Integer fk_genero;
+    private String dataLeitura;
+    private String formato;
+    private Boolean reler;
 
-    public Livro(Integer id_livro, String titulo, String autor, Double nota, Integer fk_genero) {
+    public Livro() {
+    }
+
+    public Livro(Integer id_livro, String titulo, String autor, Double nota,
+                 Integer fk_genero, String dataLeitura, String formato, Boolean reler) {
         this.id_livro = id_livro;
         this.titulo = titulo;
         this.autor = autor;
         this.nota = nota;
         this.fk_genero = fk_genero;
-    }
-
-    public Livro() {
+        this.dataLeitura = dataLeitura;
+        this.formato = formato;
+        this.reler = reler;
     }
 
     public Integer getId_livro() {
@@ -56,5 +63,29 @@ public class Livro {
 
     public void setFk_genero(Integer fk_genero) {
         this.fk_genero = fk_genero;
+    }
+
+    public String getDataLeitura() {
+        return dataLeitura;
+    }
+
+    public void setDataLeitura(String dataLeitura) {
+        this.dataLeitura = dataLeitura;
+    }
+
+    public String getFormato() {
+        return formato;
+    }
+
+    public void setFormato(String formato) {
+        this.formato = formato;
+    }
+
+    public Boolean getReler() {
+        return reler;
+    }
+
+    public void setReler(Boolean reler) {
+        this.reler = reler;
     }
 }
