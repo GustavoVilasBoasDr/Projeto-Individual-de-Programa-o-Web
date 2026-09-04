@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livros Lidos</title>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+<body>
+    <header>
+        <H1>Livros Lidos</H1>
+    </header>
+    <div class="blocos">
+        <div class="formulario">
+            <label for="nomeLivro">Nome do livro</label>
+            <input class="caixinha" id="nomeLivro" type="text">
+
+            <label for="nomeAutor">Nome Autor</label>
+            <input class="caixinha" id="nomeAutor" type="text">
+
+            <div class="linha">
+                <div>
+                    <label for="nota">Nota</label>
+                    <input class="caixinha" id="nota" type="number" placeholder="Ex: 9.0">
+                </div>
+                <div>
+                    <label for="fk_genero">Gênero</label>
+                    <select class="caixinha" id="fk_genero">
+                        <option value="">Selecione</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button onclick="cadastrarLivro()">Salvar</button>
+
+        </div>
+
+
+        <div class="cards" id="caixaCards">
+            <h2>Livros</h2>
+
+
+        </div>
+    </div>
+</body>
+<script>
+    const JAVA_URL = 'http://localhost:8080/livros';
+
+    function carregarGeneros() {
+
+        fetch(JAVA_URL + '/generos')
+
+            .then(function(response) {
+                return response.json();
+            })
+
+            .then(function(generos) {
+                const bd = document.getElementById('fk_genero');
+                for (let i = 0; i < generos.length; i++) {
+                    let g = generos[i];
+                    bd.innerHTML += `<option value="${g.id_genero}">${g.nome}</option>`;
+                }
+            })
+
+            .catch(function(error) {
+                console.error('Erro generos:', error);
+            });
+    }
+
+    function limparCards() {
+        const caixaCards = document.getElementById('caixaCards');
+        caixaCards.innerHTML = '<h2>Livros</h2>';
+    }
+
+    function carregarCards() {
+
+        fetch(JAVA_URL)
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(livros) {
+                const caixaCards = document.getElementById('caixaCards');
+                
+                limparCards();
+
+                for (let i = 0; i < livros.length; i++) {
+                    let livro = livros[i];
+                    
+                    let generoNome = '';
+                    if (livro.nome_genero) {
+                        generoNome = livro.nome_genero;
+                    } else {
+                        generoNome = 'Não informado';
+                    }
+
+                    caixaCards.innerHTML += `
+                        <div class="card-item">
+                            <h3>${livro.titulo}</h3>
+                            <p><strong>Autor:</strong> ${livro.autor}</p>
+                            <p><strong>Nota:</strong> ${livro.nota}</p>
+                            <p><strong>Gênero:</strong> ${generoNome}</p>
+                        </div>`;
+
+                }
+            })
+            .catch(function(error) {
+                console.error('Erro cards:', error);
+            });
+    }
+
+    function validarFormulario() {
+
+        const titulo = document.getElementById('nomeLivro').value;
+        const autor = document.getElementById('nomeAutor').value;
+        const nota = parseFloat(document.getElementById('nota').value);
+        const genero = document.getElementById('fk_genero').value;
+
+        if (titulo == '' || autor == '' || isNaN(nota) || genero == '') {
+            alert('preencha todos os campos');
+            return false;
+        } else if (nota < 0 || nota > 10) {
+            alert('nota deve ser entre 0 e 10');
+            return false;
+        }
+
+        return true;
+    }
+
+
+    function cadastrarLivro() {
+        if (validarFormulario() == false) {
+            return;
+        }
+
+        fetch(JAVA_URL, {
+
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                titulo: document.getElementById('nomeLivro').value,
+                autor: document.getElementById('nomeAutor').value,
+                nota: document.getElementById('nota').value,
+                fk_genero: document.getElementById('fk_genero').value
+            })
+        })
+
+        .then(function(response) {
+            if (response.ok) {
+                alert('Livro cadastrado');
+                
+                document.getElementById('nomeLivro').value = '';
+                document.getElementById('nomeAutor').value = '';
+                document.getElementById('nota').value = '';
+                document.getElementById('fk_genero').value = '';
+
+                carregarCards();
+            } else {
+                alert('Erro cadastrar livro');
+            }
+        })
+        .catch(function(error) {
+            console.error('Erro de req POST', error);
+        });
+    }
+
+    window.onload = function() {
+        carregarGeneros();
+        carregarCards();
+    };
+
+</script>
+</html>
