@@ -21,7 +21,13 @@ CREATE TABLE livro (
 INSERT INTO genero (id_genero, nome) VALUES (1, 'Ficção');
 INSERT INTO genero (id_genero, nome) VALUES (2, 'Terror');
 INSERT INTO genero (id_genero, nome) VALUES (3, 'Romance');
+INSERT INTO genero (id_genero, nome) VALUES (4, 'Filosofia');
+
 
 INSERT INTO livro (titulo, autor, nota, fk_genero, data_leitura, formato, reler)
 VALUES ('O Hobbit', 'J.R.R. Tolkien',
         9.5, 1, '2026-06-01', 'Fisico', TRUE);
+
+INSERT INTO livro (titulo, autor, nota, fk_genero, data_leitura, formato, reler)
+VALUES ('Meditações', 'Marco Aúrelio',
+        10.0, 4, '2026-06-05', 'Fisico', TRUE);

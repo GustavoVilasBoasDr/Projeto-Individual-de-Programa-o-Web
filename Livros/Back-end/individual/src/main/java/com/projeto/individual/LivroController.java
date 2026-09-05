@@ -44,7 +44,11 @@ public class LivroController {
         if (livro.getTitulo() == null || livro.getTitulo().isBlank() ||
                 livro.getAutor() == null || livro.getAutor().isBlank() ||
                 livro.getDataLeitura() == null || livro.getDataLeitura().isBlank() ||
-                livro.getNota() == null || livro.getNota() < 0 || livro.getNota() > 10) {
+                livro.getNota() == null || livro.getNota() < 0 || livro.getNota() > 10 ||
+                livro.getFk_genero() == null ||
+                livro.getFormato() == null || livro.getFormato().isBlank() ||
+                livro.getReler() == null) {
+
             return ResponseEntity.status(400).build();
         }
 
