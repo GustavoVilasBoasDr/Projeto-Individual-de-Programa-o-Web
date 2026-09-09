@@ -50,11 +50,13 @@
             <button class="botaoC" onclick="cadastrarLivro()">Salvar</button>
                 
 
-        </div>
+        </div> 
 
 
         <div class="cards" id="caixaCards">
             <h2>Livros</h2>
+
+            
 
 
         </div>
@@ -116,8 +118,9 @@
                         relerTexto = 'Sim';
                     }
 
-                    caixaCards.innerHTML += `
-                        <div class="card-item">
+                    caixaCards.innerHTML +=`
+                    <div class="card-item">
+                        <div class="card-content">
                             <h3>${livro.titulo}</h3>
                             <p><strong>Autor:</strong> ${livro.autor}</p>
                             <p><strong>Nota:</strong> ${livro.nota}</p>
@@ -125,7 +128,10 @@
                             <p><strong>Data:</strong> ${livro.dataLeitura}</p>
                             <p><strong>Formato:</strong> ${livro.formato}</p>
                             <p><strong>Favorito:</strong> ${relerTexto}</p>
-                        </div>`;
+                        </div>
+                        
+                        <button class="deletar" onclick="deletarLivro(${livro.id_livro})">Deletar</button>
+                    </div>`;
 
                 }
             })
@@ -201,6 +207,26 @@
             console.error('Erro de req POST', error);
         });
     }
+
+    function deletarLivro(id) {
+        fetch(JAVA_URL + '/' + id, {
+            method: 'DELETE'
+        })
+        .then(function(response) {
+            if (response.ok) {
+                alert('Livro deletado!');
+                carregarCards();
+            } else {
+                alert('Erro deletar');
+            }
+        })
+        .catch(function(error) {
+            console.error('Erro de req DELETE', error);
+        });
+    }
+
+
+    
 
     window.onload = function() {
         carregarGeneros();

@@ -72,4 +72,11 @@ public class LivroController {
 
         return ResponseEntity.status(201).body(livro);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Livro> deletarLivro(@PathVariable Integer id) {
+        String sql = "DELETE FROM livro WHERE id_livro = ?";
+        jdbcTemplate.update(sql, id);
+        return ResponseEntity.status(200).body(null);
+    }
 }

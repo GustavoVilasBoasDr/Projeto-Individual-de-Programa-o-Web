@@ -65,7 +65,7 @@ header {
     flex-direction: column;
     gap: 15px;
     padding: 20px;
-    border-radius: 10;
+    border-radius: 10px;
     width: 450px;
     height: 420px;
     overflow-y: auto;
@@ -82,11 +82,18 @@ header {
 
 .card-item{
     background-color: #ffe9e9;
-    border-radius: 6;
-    padding: 10px;
     border-radius: 5px;
     color: black;
-    margin-bottom: 4px;
+    margin-top: 4px;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+}
+
+.card-content{
+    flex-grow: 1;
+    padding: 10px;
+    padding-right: 45px;
 }
 
 .card-item h3 {
@@ -95,6 +102,27 @@ header {
     margin-bottom: 5px;
     border-bottom: 1px solid #ddd;
     padding-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+}
+
+.deletar{
+    background-color: #ff0000;
+    color:cornsilk;
+    border: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    cursor: pointer;
 }
 
 .botaoC{
